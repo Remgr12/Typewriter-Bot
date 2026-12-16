@@ -649,6 +649,14 @@ class TypewriterEngine:
                         chars_total=initial_total or exercise_chars,
                     )
                     return True
+                if last_remaining is not None and int(remaining) == last_remaining:
+                    stalled_attempts += 1
+                    if stalled_attempts == 2 and self._store.snapshot().press_enter_to_start:
+                        drv.execute_script(JS_DISMISS_START_OVERLAY)
+                        self._send_key(drv, "\n")
+                else:
+                    stalled_attempts = 0
+                last_remaining = int(remaining)
 
             if not state.get("has_todo") or not next_char:
                 if exercise_chars > 0:
