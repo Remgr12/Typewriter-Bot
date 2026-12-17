@@ -41,9 +41,9 @@ pip install -e ".[dev]"
 pyinstaller --clean --noconfirm TypewriterBot.spec
 ```
 
-PyInstaller writes the binary to `dist/TypewriterBot` (`dist\TypewriterBot.exe` on Windows, plus `dist/TypewriterBot.app` on macOS) with `selenium-manager` and the Phosphor icon font bundled inside.
+PyInstaller writes the binary to `dist/TypewriterBot` (`dist\TypewriterBot.exe` on Windows) with `selenium-manager` and the Phosphor icon font bundled inside.
 
-The GitHub Actions workflow in [.github/workflows/build.yml](.github/workflows/build.yml) runs the test suite and builds portable binaries for Windows (`x64`), macOS (`arm64`), and Linux (`x64`) on pushes, pull requests, and manual runs. Pushing a version tag like `v1.0.0` attaches all three builds to a GitHub Release.
+The GitHub Actions workflow in [.github/workflows/build.yml](.github/workflows/build.yml) runs the test suite and builds portable binaries for Windows (`x64`) and Linux (`x64`) on pushes, pull requests, and manual runs. Pushing a version tag like `v1.0.0` attaches both builds to a GitHub Release.
 
 ## License and Notes
 

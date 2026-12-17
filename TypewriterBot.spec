@@ -2,7 +2,6 @@
 """PyInstaller spec for portable single-file TypewriterBot binaries."""
 
 from pathlib import Path
-import sys
 
 import selenium
 from selenium.webdriver.common.selenium_manager import SeleniumManager
@@ -61,7 +60,7 @@ exe = EXE(
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
-    upx=True,
+    upx=False,
     upx_exclude=[],
     runtime_tmpdir=None,
     console=False,
@@ -72,10 +71,3 @@ exe = EXE(
     entitlements_file=None,
 )
 
-if sys.platform == "darwin":
-    app = BUNDLE(
-        exe,
-        name="TypewriterBot.app",
-        icon=None,
-        bundle_identifier="at.typewriter.edubot",
-    )
