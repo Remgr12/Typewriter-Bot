@@ -55,6 +55,7 @@ class TypingSettings:
     browser: str = "chrome"  # chrome | edge | firefox
     persist_profile: bool = True
     username: str = ""
+    theme: str = "dark"  # dark | light | high_contrast
 
     # Typing behavior
     wpm: float = 65.0
